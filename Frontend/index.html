@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Kid</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" width="90px">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="">Home</a></li>
+                    <li><a href="">Product</a></li>
+                    <li><a href="">Contact</a></li>
+                    <li><a href="">About</a></li>
+                </ul>
+            </nav>
+            <div class="icons">
+                     <!-- Search Icon -->
+                    <div class="search-wrapper">
+                    <i class="fas fa-search" onclick="openSearch()"></i>
+                         <!-- Popup Search Box -->
+                        <div id="searchBox" class="search-box">
+                            <input type="text" placeholder="Search...">
+                            <button onclick="closeSearch()">✖</button>
+                        </div>
+                    </div>    
+                    <i class="fas fa-shopping-cart"></i>
+                    <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </div>
+    <!-- HERO SECTION -->
+         <section class="hero">
+
+        <!-- BACKGROUND BIG TEXT -->
+        <h1 class="bg-text">B.KID<br>B.KID<br>B.KID</h1>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <h2>KIDS<br>WEARS</h2>
+            <p>HIGH QUALITY COOL COSTUME FOR KIDS FASHION</p>
+            <button>START SHOPPING →</button>
+        </div>
+        
+        <img src="images/model.png" class="model">
+
+    </section>
+
+<!--------- featured categories --------->
+
+    <div class="categories">
+        <div class="row">
+            <div class="col-3">
+                <img src="images/shirt.jpeg">
+                <p>Shirts</p>
+            </div>
+            <div class="col-3">
+                <img src="images/tshirt.jpeg">
+                <p>Tshirts</p>
+            </div>
+            <div class="col-3">
+                <img src="images/pant.jpeg">
+                <p>Pants</p>
+            </div>
+            <div class="col-3">
+                <img src="images/shorts.jpeg">
+                <p>Shorts</p>
+            </div>
+        </div>
+    </div>
+        
+<script>
+function openSearch() {
+  document.getElementById("searchBox").style.display = "block";
+}
+
+function closeSearch() {
+  document.getElementById("searchBox").style.display = "none";
+
+function toggleSearch() {
+  document.getElementById("searchBox").classList.toggle("active");
+} 
+}
+</script> 
+</body>
+</html>
