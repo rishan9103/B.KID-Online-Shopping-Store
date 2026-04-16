@@ -6,6 +6,8 @@
     <title>B.Kid</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
@@ -15,29 +17,50 @@
             </div>
             <nav>
                 <ul>
-                    <li><a href="">Home</a></li>
-                    <li><a href="">Product</a></li>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Product</a></li>
                     <li><a href="">Contact</a></li>
                     <li><a href="">About</a></li>
                 </ul>
             </nav>
+
+                <div class="menu-toggle" id="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             <div class="icons">
                      <!-- Search Icon -->
-                    <div class="search-wrapper">
-                    <i class="fas fa-search" onclick="openSearch()"></i>
-                         <!-- Popup Search Box -->
-                        <div id="searchBox" class="search-box">
+                    <i class="fa fa-search" id="search-icon"></i>
+                    <!-- SEARCH BAR (hidden by default) -->
+                    <div class="search-overlay" id="search-overlay">
+                        <div class="search-box">
+                            <i class="fa fa-search" ></i>
                             <input type="text" placeholder="Search...">
-                            <button onclick="closeSearch()">✖</button>
                         </div>
-                    </div>    
-                    <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <!-- CART ICON -->
+                     <i class="fa fa-shopping-cart" id="cart-icon"></i>
+                        <!-- CART SIDEBAR -->
+                        <div class="cart-sidebar" id="cart-sidebar">
+                            <div class="cart-header">
+                                <h3>Your Cart</h3>
+                                <span id="close-cart">&times;</span>
+                            </div>
+                            <div class="cart-items">
+                                <!-- items will come here -->
+                                <p>Your cart is empty</p>
+                            </div>
+                            <div class="cart-footer">
+                                <button class="checkout-btn">Checkout</button>
+                            </div>
+                        </div>
                     <i class="fas fa-user"></i>
             </div>
         </div>
     </div>
     <!-- HERO SECTION -->
-         <section class="hero">
+         <section id="home" class="hero">
 
         <!-- BACKGROUND BIG TEXT -->
         <h1 class="bg-text">B.KID<br>B.KID<br>B.KID</h1>
@@ -55,39 +78,198 @@
 
 <!--------- featured categories --------->
 
-    <div class="categories">
-        <div class="row">
-            <div class="col-3">
+    <section class="categories">
+    <h2 id="products">Products</h2>
+    <div class="row">
+        <div class="col-3">
+            <a href="shirts.html">
                 <img src="images/shirt.jpeg">
-                <p>Shirts</p>
-            </div>
-            <div class="col-3">
+            </a>
+            <p>Shirts</p>
+        </div>
+
+        <div class="col-3">
+            <a href="Tshirts.html">
                 <img src="images/tshirt.jpeg">
-                <p>Tshirts</p>
-            </div>
-            <div class="col-3">
+            </a>    
+            <p>Tshirts</p>
+        </div>
+
+        <div class="col-3">
+            <a href="Pants.html">
                 <img src="images/pant.jpeg">
-                <p>Pants</p>
-            </div>
-            <div class="col-3">
+            </a>    
+            <p>Pants</p>
+        </div>
+
+        <div class="col-3">
+            <a href="Shorts.html">
                 <img src="images/shorts.jpeg">
-                <p>Shorts</p>
-            </div>
+            </a>            
+            <p>Shorts</p>
         </div>
     </div>
+    </section>
+
+<!--------- New Arrivals --------->    
+
+    <section class="new-arrivals">
+        <h2>New Arrivals</h2>
+        <div class="header">
+            <a href="#">View all</a>
+        </div>
+
+        <div class="products" id="product-list"></div>
+    </section>
         
+
+<!-----------Footer------------>
+
+    <footer class="footer">
+    <div class="footer-container">
+
+        <!-- LOGO / ABOUT -->
+        <div class="footer-col">
+            <h3>B.Kid</h3>
+            <p>Your one-stop shop for stylish and comfortable clothing for kids.</p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#">Cart</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- CUSTOMER SUPPORT -->
+        <div class="footer-col">
+            <h4>Customer Service</h4>
+            <ul>
+                <li><a href="#">Help & Support</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Track Order</a></li>
+            </ul>
+        </div>
+
+        <!-- SOCIAL -->
+        <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <i class="fa fa-facebook"></i>
+                <i class="fa fa-instagram"></i>
+                <i class="fa fa-whatsapp"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="footer-bottom">© 2026 B.Kid. All rights reserved.</p>
+</footer>
+
 <script>
-function openSearch() {
-  document.getElementById("searchBox").style.display = "block";
-}
+    const icon = document.getElementById("search-icon");
+    const overlay = document.getElementById("search-overlay");
 
-function closeSearch() {
-  document.getElementById("searchBox").style.display = "none";
+    // OPEN search
+    icon.addEventListener("click", () => {
+        overlay.classList.add("active");
+    });
 
-function toggleSearch() {
-  document.getElementById("searchBox").classList.toggle("active");
-} 
-}
+    // CLOSE when clicking outside
+    overlay.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-box")) {
+            overlay.classList.remove("active");
+        }
+    });
+
+    const cartIcon = document.getElementById("cart-icon");
+    const cartSidebar = document.getElementById("cart-sidebar");
+    const closeCart = document.getElementById("close-cart");
+
+    // OPEN
+    cartIcon.addEventListener("click", () => {
+        cartSidebar.classList.add("active");
+    });
+
+    // CLOSE (X button)
+    closeCart.addEventListener("click", () => {
+        cartSidebar.classList.remove("active");
+    });
+
+    // CLOSE when clicking outside
+    document.addEventListener("click", (e) => {
+        if (!cartSidebar.contains(e.target) && !cartIcon.contains(e.target)) {
+            cartSidebar.classList.remove("active");
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.querySelector("nav ul");
+
+    menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+    });
+
+    // if click is NOT inside menu or button
+    if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        navMenu.classList.remove("active");
+    }
+    });
+
+    const products = [
+    {
+        name: "NO FADE BLACK LYCRA DENIM PANTS MDP0175",
+        price: "Rs. 999.00",
+        image: "images/linen shirt.jpeg"
+    },
+    {
+        name: "LINEN SHIRTS MSC1057",
+        price: "Rs. 699.00",
+        image: "images/linen shirt.jpeg"
+
+    },
+    {
+        name: "DENIM SHIRTS",
+        price: "Rs. 899.00",
+        image: "images/Denim shirt.jpeg"
+    },
+    {
+        name: "CORDUROY T-SHIRTS",
+        price: "Rs. 499.00",
+        image: "images/tshirt.jpg"
+    },
+    {
+        name: "NEW ITEM",
+        price: "Rs. 799.00",
+        image: "images/new.jpg"
+    }
+];
+
+// 👉 Show only last 4
+const latest = products.slice(-4);
+
+const container = document.getElementById("product-list");
+
+latest.forEach(p => {
+    container.innerHTML += `
+        <div class="product-card">
+            <img src="${p.image}">
+            <div class="product-info">
+                <h4>${p.name}</h4>
+                <p>${p.price}</p>
+
+                <button class="btn cart-btn">Add to cart</button>
+                <button class="btn buy-btn">Buy now</button>
+            </div>
+        </div>
+    `;
+});
 </script> 
 </body>
 </html>

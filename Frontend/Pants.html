@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pants</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" width="90px">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Product</a></li>
+                    <li><a href="">Contact</a></li>
+                    <li><a href="">About</a></li>
+                </ul>
+            </nav>
+            <div class="icons">
+                     <!-- Search Icon -->
+                    <i class="fa fa-search" id="search-icon"></i>
+                    <!-- SEARCH BAR (hidden by default) -->
+                    <div class="search-overlay" id="search-overlay">
+                        <div class="search-box">
+                            <i class="fa fa-search" ></i>
+                            <input type="text" placeholder="Search...">
+                        </div>
+                    </div>
+                    <i class="fas fa-shopping-cart"></i>
+                    <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </div>
+
+    <section class="new-arrivals">
+        <h2>Pants</h2>
+        <div class="products" id="product-list"></div>
+    </section>
+
+    <!-----------Footer------------>
+
+    <footer class="footer">
+    <div class="footer-container">
+
+        <!-- LOGO / ABOUT -->
+        <div class="footer-col">
+            <h3>B.Kid</h3>
+            <p>Your one-stop shop for stylish and comfortable clothing for kids.</p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#">Cart</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- CUSTOMER SUPPORT -->
+        <div class="footer-col">
+            <h4>Customer Service</h4>
+            <ul>
+                <li><a href="#">Help & Support</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Track Order</a></li>
+            </ul>
+        </div>
+
+        <!-- SOCIAL -->
+        <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <i class="fa fa-facebook"></i>
+                <i class="fa fa-instagram"></i>
+                <i class="fa fa-whatsapp"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="footer-bottom">© 2026 B.Kid. All rights reserved.</p>
+</footer>
+
+<script>
+    const icon = document.getElementById("search-icon");
+    const overlay = document.getElementById("search-overlay");
+
+    // OPEN search
+    icon.addEventListener("click", () => {
+        overlay.classList.add("active");
+    });
+
+    // CLOSE when clicking outside
+    overlay.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-box")) {
+            overlay.classList.remove("active");
+        }
+    });
+
+    const products = [
+    {
+        name: "NO FADE BLACK LYCRA DENIM PANTS MDP0175",
+        price: "Rs. 999.00",
+        image: "images/linen shirt.jpeg"
+    },
+    {
+        name: "LINEN SHIRTS MSC1057",
+        price: "Rs. 699.00",
+        image: "images/linen shirt.jpeg"
+
+    },
+    {
+        name: "DENIM SHIRTS",
+        price: "Rs. 899.00",
+        image: "images/Denim shirt.jpeg"
+    },
+    {
+        name: "CORDUROY T-SHIRTS",
+        price: "Rs. 499.00",
+        image: "images/tshirt.jpg"
+    },
+    {
+        name: "NEW ITEM",
+        price: "Rs. 799.00",
+        image: "images/new.jpg"
+    }
+];
+
+// 👉 Show only last 4
+const latest = products.slice();
+
+const container = document.getElementById("product-list");
+
+latest.forEach(p => {
+    container.innerHTML += `
+        <div class="product-card">
+            <img src="${p.image}">
+            <div class="product-info">
+                <h4>${p.name}</h4>
+                <p>${p.price}</p>
+
+                <button class="btn cart-btn">Add to cart</button>
+                <button class="btn buy-btn">Buy now</button>
+            </div>
+        </div>
+    `;
+});
+</script>    
+</body>
+</html>
